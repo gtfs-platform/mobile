@@ -1,0 +1,368 @@
+{
+  "components": {
+    "schemas": {
+      "DepartureResponse": {
+        "properties": {
+          "departureTime": {
+            "description": "Departure time in HH:mm:ss, may exceed 24:00:00 for after-midnight trips",
+            "type": "string"
+          },
+          "headsign": {
+            "description": "Trip headsign (destination)",
+            "type": "string"
+          },
+          "routeShortName": {
+            "description": "Route short name, e.g. \"55A\"",
+            "type": "string"
+          },
+          "routeType": {
+            "description": "Route type name: TRAM or BUS",
+            "type": "string"
+          },
+          "tripId": {
+            "description": "GTFS trip ID",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PageResponseStopResponse": {
+        "properties": {
+          "content": {
+            "description": "Page items",
+            "items": {
+              "$ref": "#/components/schemas/StopResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "description": "Zero-based page index",
+            "format": "int32",
+            "type": "integer"
+          },
+          "size": {
+            "description": "Number of items per page",
+            "format": "int32",
+            "type": "integer"
+          },
+          "total": {
+            "description": "Total number of matching items",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "RouteResponse": {
+        "properties": {
+          "id": {
+            "description": "GTFS route ID",
+            "type": "string"
+          },
+          "shortName": {
+            "description": "Route short name, e.g. \"55A\"",
+            "type": "string"
+          },
+          "type": {
+            "description": "Route type name: TRAM or BUS",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "StopDetailsResponse": {
+        "properties": {
+          "code": {
+            "description": "Short stop code displayed at the stop",
+            "type": "string"
+          },
+          "id": {
+            "description": "GTFS stop ID",
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Stop latitude (WGS 84)",
+            "format": "double",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Stop longitude (WGS 84)",
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "description": "Full stop name",
+            "type": "string"
+          },
+          "routes": {
+            "description": "Route short names serving this stop",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "StopResponse": {
+        "properties": {
+          "code": {
+            "description": "Short stop code displayed at the stop",
+            "type": "string"
+          },
+          "id": {
+            "description": "GTFS stop ID",
+            "type": "string"
+          },
+          "name": {
+            "description": "Full stop name",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Public transit API consuming GTFS static and GTFS-RT feeds",
+    "title": "GTFS API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/routes": {
+      "get": {
+        "description": "Find all routes matching given filter",
+        "operationId": "findAll_1",
+        "parameters": [
+          {
+            "description": "Filter by route short name (e.g. \"55A\")",
+            "in": "query",
+            "name": "shortName",
+            "required": false,
+            "schema": {
+              "description": "Filter by route short name (e.g. \"55A\")",
+              "type": "string"
+            }
+          },
+          {
+            "description": "GTFS route type code: 0 = Tram, 3 = Bus",
+            "in": "query",
+            "name": "type.value",
+            "required": false,
+            "schema": {
+              "description": "GTFS route type code: 0 = Tram, 3 = Bus",
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RouteResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Find all routes",
+        "tags": [
+          "route-controller"
+        ]
+      }
+    },
+    "/stops": {
+      "get": {
+        "description": "Find paged list of stops by given filter",
+        "operationId": "findAll",
+        "parameters": [
+          {
+            "description": "Filter by stop name (partial, case-insensitive)",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "schema": {
+              "description": "Filter by stop name (partial, case-insensitive)",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sortBy",
+            "required": false,
+            "schema": {
+              "enum": [
+                "NAME",
+                "CODE"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sortDir",
+            "required": false,
+            "schema": {
+              "enum": [
+                "ASC",
+                "DESC"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "format": "int32",
+              "maximum": 100,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageResponseStopResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Find all stops",
+        "tags": [
+          "stop-controller"
+        ]
+      }
+    },
+    "/stops/{id}": {
+      "get": {
+        "description": "Find stop and its routes, by given id",
+        "operationId": "findById",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopDetailsResponse"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Find stop by id",
+        "tags": [
+          "stop-controller"
+        ]
+      }
+    },
+    "/stops/{stopId}/departures": {
+      "get": {
+        "description": "Find all departures by stop and by given filter",
+        "operationId": "findByStop",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "stopId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Departure date (yyyy-MM-dd), defaults to current service date",
+            "example": "2025-05-24",
+            "in": "query",
+            "name": "date",
+            "required": false,
+            "schema": {
+              "description": "Departure date (yyyy-MM-dd), defaults to current service date",
+              "example": "2025-05-24",
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by route short name (exact match, e.g. \"55A\")",
+            "in": "query",
+            "name": "shortName",
+            "required": false,
+            "schema": {
+              "description": "Filter by route short name (exact match, e.g. \"55A\")",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by route type: 0 = Tram, 3 = Bus",
+            "in": "query",
+            "name": "routeType",
+            "required": false,
+            "schema": {
+              "description": "Filter by route type: 0 = Tram, 3 = Bus",
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "*/*": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DepartureResponse"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Find all departures for stop",
+        "tags": [
+          "departure-controller"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "description": "Generated server url",
+      "url": "http://localhost:8080"
+    }
+  ]
+}
