@@ -2,6 +2,7 @@ plugins {
     id("gtfs.android-application")
     id("gtfs.compose")
     id("gtfs.hilt")
+    id("gtfs.android-testing")
 }
 
 android {
