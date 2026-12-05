@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="sample_version">Wersja %1$s</string>
+  <string name="sample_loading">Ładowanie</string>
+  <string name="sample_error_title">Nie udało się odczytać wersji aplikacji</string>
+  <string name="sample_error_retry">Spróbuj ponownie</string>
+</resources>
