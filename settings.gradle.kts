@@ -30,3 +30,4 @@ dependencyResolutionManagement {
 rootProject.name = "gtfs-mobile"
 
 include(":app")
+include(":core:api")
