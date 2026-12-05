@@ -119,6 +119,18 @@ Mockups are drawn in Penpot through its MCP server (team `gtfs-platform`, projec
 
 ---
 
+## Skills
+
+`.claude/skills/` holds seven Android skills from Google (`android-cli`, `navigation-3`, `edge-to-edge`, `testing-setup`, `jetpack-compose-performance`, `android-permissions-security`, `android-intent-security`); where they come from is in `.claude/skills/README.md`. They are written for any Android project. Where a skill disagrees with this file or with `docs/decisions/`, the repository wins:
+
+- **`android-cli`:** do not install or update the CLI (`install.sh`, `android update`), do not run `android init`, and do not add or update skills (`android skills add`, `update`) on your own: tools and skills from outside need the user's approval.
+- **`navigation-3`:** `minSdk` stays 29 (the skill says to set 23); versions come from the version catalog, not from the skill; dependency injection is Hilt, so skip the Koin recipes.
+- **`testing-setup`:** the test stack is decided (JUnit, Robolectric, Roborazzi). Do not add Dropshots, JaCoCo, Compose Preview Screenshot Testing or experimental Gradle flags, and do not create `AGENTS.md`.
+- **`jetpack-compose-performance`:** strong skipping is on by default with this Kotlin, so no compiler flag; a new library (Coil) is a dependency decision, not a performance fix.
+- **`edge-to-edge`:** the SDK levels are already above what it asks for; do not change them.
+
+---
+
 ## Agent Constraints
 
 The platform-wide constraints in `ai-workspace` apply here. In addition:
