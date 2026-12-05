@@ -8,6 +8,7 @@ dependencies {
     implementation(plugin(libs.plugins.kotlin.compose))
     implementation(plugin(libs.plugins.ksp))
     implementation(plugin(libs.plugins.ktlint))
+    implementation(plugin(libs.plugins.roborazzi))
 }
 
 fun plugin(plugin: Provider<PluginDependency>): Provider<String> =

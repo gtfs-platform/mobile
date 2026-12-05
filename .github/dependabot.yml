@@ -21,5 +21,8 @@ updates:
     groups:
       gradle:
         update-types: [minor, patch]
+    ignore:
+      # Roborazzi 1.81.0 is compiled against the 0.9 API of the scanner (gtfs-platform/mobile#16)
+      - dependency-name: "io.github.sergio-sastre.ComposablePreviewScanner:android"
     commit-message:
       prefix: "dependabot | build"
