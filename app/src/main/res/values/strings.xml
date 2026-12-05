@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">GTFS Platform</string>
+  <string name="sample_version">Version %1$s</string>
+  <string name="sample_loading">Loading</string>
+  <string name="sample_error_title">Could not read the app version</string>
+  <string name="sample_error_retry">Try again</string>
+</resources>
