@@ -78,6 +78,9 @@ A backend running on the development machine is `http://10.0.2.2:8080` from the 
 - `core/api/openapi/gtfs-api.json` is a snapshot of the backend's `/v3/api-docs`; the Retrofit interfaces and models are generated from it at build time into `core/api/build/` and are never edited or committed.
 - Refresh the snapshot from a running backend with `core/api/openapi/update.sh`, and commit the diff together with the code that adapts to it.
 - `GTFS_API_BASE_URL=http://localhost:8080 ./gradlew :core:api:test` also runs the smoke test against a running backend; without the variable it is skipped.
+- In the app, `network/NetworkModule.kt` provides the generated interfaces through Hilt: a repository asks for `StopControllerApi` (or another one) in its constructor. A test replaces `BackendUrlModule` with `@TestInstallIn` and a `MockWebServer`, as `NetworkModuleTest` does.
+- The backend's address is `BuildConfig.API_BASE_URL`, set at build time: debug `http://10.0.2.2:8080/`, release a placeholder until gtfs-platform/mobile#26. `-PgtfsApiBaseUrl=<url>` overrides it. For example, a phone over USB with `adb reverse tcp:8080 tcp:8080` takes `-PgtfsApiBaseUrl=http://localhost:8080/`. The build refuses a release address that is not `https://`, and any address that does not end in `/`.
+- Plain HTTP is allowed only in debug builds, and only to `10.0.2.2` and `localhost` (`src/debug/res/xml/network_security_config.xml`). Release builds use HTTPS only.
 
 ### Android CLI
 
