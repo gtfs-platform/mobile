@@ -38,4 +38,4 @@ Versions at the start: AGP 9.5.3, Gradle 9.7.0, Kotlin 2.4.21, KSP 2.3.15, Hilt 
 
 ## Not verified
 
-- Navigation 3, DataStore and the Retrofit wiring inside the app are decided but not yet used by any code.
+- Navigation 3 and DataStore are decided but not yet used by any code. The Retrofit wiring inside the app has been used since gtfs-platform/mobile#18 (`backend-connection.md`).
